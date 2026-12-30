@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.15] - 2026-12-29
+
+### Changed
+
+- **Test & Coverage Runner Standardization (`cargo-nextest`)**:
+  - Added `.config/nextest.toml` (`retries = 2`, `fail-fast = true`).
+  - Updated CI quality gate to install `cargo-nextest` via `taiki-e/install-action` and run `cargo llvm-cov nextest --all-targets --all-features --fail-under-lines 85`, `cargo test --doc --all-features`, and `cargo nextest run --lib --no-default-features`.
+  - Updated `AGENTS.md` verification checklist to use `cargo-nextest`.
+- **Dependency Updates**:
+  - Includes updated Rust dependencies (`tokio 1.54.2`, `serde 1.0.230`, `tracing 0.1.45`, `rusqlite 0.44.0`) from `main`.
+
 ## [0.1.14] - 2026-12-10
 
 ### Changed

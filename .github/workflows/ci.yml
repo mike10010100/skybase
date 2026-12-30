@@ -54,10 +54,10 @@ jobs:
       - name: Enable Rust Cache
         uses: Swatinem/rust-cache@v2
 
-      - name: Install Cargo Deny & llvm-cov
+      - name: Install Cargo Deny, llvm-cov & nextest
         uses: taiki-e/install-action@v2
         with:
-          tool: cargo-deny,cargo-llvm-cov
+          tool: cargo-deny,cargo-llvm-cov,cargo-nextest
 
       - name: 1. Enforce Code Formatting
         run: cargo fmt --all -- --check
@@ -69,8 +69,10 @@ jobs:
 
       - name: 3. Run All Test Suites & Coverage Gate (≥ 85%)
         run: |
-          cargo llvm-cov --all-targets --all-features --fail-under-lines 85
-          cargo test --lib --no-default-features
+          cargo llvm-cov clean --workspace
+          cargo llvm-cov nextest --all-targets --all-features --fail-under-lines 85
+          cargo test --doc --all-features
+          cargo nextest run --lib --no-default-features
 
       - name: 4. Dependency Governance & Advisory Scan (cargo-deny)
         run: cargo deny check

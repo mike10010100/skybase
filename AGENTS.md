@@ -130,13 +130,13 @@ cargo fmt --all -- --check
 cargo clippy --all-targets -- -D warnings
 
 # 3. Run all unit and integration test suites
-cargo test --all-targets
+cargo nextest run --all-targets
 
 # 4. Run documentation tests
 cargo test --doc
 
 # 5. Enforce line coverage threshold (≥ 85%)
-cargo llvm-cov --all-targets --all-features --fail-under-lines 85
+cargo llvm-cov nextest --all-targets --all-features --fail-under-lines 85
 
 # 6. Dependency security & policy scan
 cargo deny check
